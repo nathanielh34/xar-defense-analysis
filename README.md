@@ -38,6 +38,14 @@ python analysis/01_market_factor.py
 
 This downloads weekly XAR, S&P 500, VIX and 10-year yield data, runs the market-factor regression, saves `analysis/output/market_factor.md`, and updates `data/results.js` so the site shows the results. Commit and push afterward to publish.
 
+## Projection rounds
+
+```
+python scripts/projections.py --made 2026-12-02 --target 2027-01-04
+```
+
+Runs Monte Carlo (baseline and news-adjusted) and the factor regression from the data already in `data/`, backtests each method on past months, saves a report to `analysis/output/projections_<date>.md`, and prints entries to paste into `data/projections.js`.
+
 ## XAR Watch tab (automatic market data)
 
 `.github/workflows/update-market.yml` runs `scripts/fetch_market.py` on GitHub about every 2 hours on weekdays (and whenever that script changes). It saves XAR prices, benchmark returns and defense headlines to `data/market.js` and commits it, so the site updates on its own.
